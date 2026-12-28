@@ -19,12 +19,12 @@ serve(async (req) => {
     const updates: any[] = [];
     for (const [base, quote] of PAIRS) {
       try {
-        const r = await fetch(`https://api.exchangerate.host/convert?from=${base}&to=${quote}`);
+        const r = await fetch(`https://allratestoday.com/api/compat/exchangerate-host/convert?from=${base}&to=${quote}`);
         const j = await r.json();
         const rate = j?.result || j?.info?.rate;
         if (rate) {
           await supabase.from('fx_rates').insert({
-            base_currency: base, quote_currency: quote, rate, source: 'exchangerate.host',
+            base_currency: base, quote_currency: quote, rate, source: 'allratestoday.com',
           });
           updates.push({ base, quote, rate });
         }
